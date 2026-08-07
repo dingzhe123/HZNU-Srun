@@ -107,7 +107,7 @@ def domain_for_plan(plan: str) -> str:
 
 
 def full_username(cfg: dict | None = None) -> str:
-    """学号 + 套餐后缀 → 完整登录名（如 2023210222057@cmcc）。"""
+    """学号 + 套餐后缀 → 完整登录名（如 2121212@cmcc）。"""
     cfg = cfg if cfg is not None else load()
     return build_username(cfg.get("username", ""), domain_for_plan(cfg.get("plan", DEFAULT_PLAN)))
 

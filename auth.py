@@ -36,7 +36,7 @@ logger = logging.getLogger(__name__)
 
 
 def _safe_user(username: str) -> str:
-    """脱敏：只保留前 4 位 + 域后缀。例 '2023210222057@cmcc' → '2023****@cmcc'"""
+    """脱敏：只保留前 4 位 + 域后缀。例 '2121212@cmcc' → '2121****@cmcc'"""
     if "@" in username:
         base, domain = username.rsplit("@", 1)
         return f"{base[:4]}****@{domain}"

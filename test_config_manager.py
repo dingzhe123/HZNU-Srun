@@ -23,10 +23,10 @@ class TestPlanAndUsername(unittest.TestCase):
         self.assertEqual(cm.domain_for_plan("unknown-plan"), "@cmcc")  # 未知回退
 
     def test_full_username(self):
-        cfg = {"username": "2023210222057", "plan": "cmcc"}
-        self.assertEqual(cm.full_username(cfg), "2023210222057@cmcc")
+        cfg = {"username": "2121212", "plan": "cmcc"}
+        self.assertEqual(cm.full_username(cfg), "2121212@cmcc")
         cfg["plan"] = "无"
-        self.assertEqual(cm.full_username(cfg), "2023210222057")
+        self.assertEqual(cm.full_username(cfg), "2121212")
 
 
 class TestLoadSave(unittest.TestCase):
@@ -45,12 +45,12 @@ class TestLoadSave(unittest.TestCase):
 
     def test_save_then_load_roundtrip(self):
         cfg = cm.load(self.path)
-        cfg["username"] = "2023210222057"
+        cfg["username"] = "2121212"
         cfg["plan"] = "cuc"
         cfg["auto_start"] = False
         cm.save(cfg, self.path)
         loaded = cm.load(self.path)
-        self.assertEqual(loaded["username"], "2023210222057")
+        self.assertEqual(loaded["username"], "2121212")
         self.assertEqual(loaded["plan"], "cuc")
         self.assertFalse(loaded["auto_start"])
 
