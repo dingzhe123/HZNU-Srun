@@ -1,0 +1,10 @@
+# 运行时依赖（auth.py 目前纯标准库，以下供 M2+ 使用）
+pystray>=0.19          # 系统托盘
+Pillow>=10.0           # 托盘图标绘制
+psutil>=5.9            # 网卡状态检测 (M3 monitor)
+ping3>=4.0             # 网关可达性 (M3 monitor)
+keyring>=24.0          # Windows 凭据管理器 (M2 config_manager)
+requests>=2.31         # 备选 HTTP 客户端（auth.py 目前用 urllib）
+
+# 构建期（仅开发机）
+pyinstaller>=6.0
